@@ -1,0 +1,9 @@
+{
+  "title": "Custom Run Configs",
+  "description": "Save your Custom Mode setups with a name and load them back with one click.\n\nAdds Save Config and Load Config buttons to the Custom Mode screen:\n- Save Config stores the selected character, ascension, seed, and modifiers under a name you choose.\n- Load Config lists your saved configs with a summary, applies one back to the screen so you can preview and tweak it before embarking, and lets you delete configs you no longer need.\n\nWorks in singleplayer and as multiplayer host. Configs are stored locally in mod_configs/CustomRunConfigs.json and survive game updates.",
+  "visibility": "private",
+  "changeNote": "v0.1.1: Fixed Load Config doing nothing when BaseLib (or another mod) restructures the character select buttons, e.g. with custom characters installed. Character buttons and modifier tickboxes are now found by type instead of scene path.",
+  "tags": [],
+  "dependencies": [],
+  "contentDescriptors": []
+}

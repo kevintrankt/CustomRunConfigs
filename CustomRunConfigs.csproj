@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- Game install (Steam, macOS). Update these if the game moves. -->
+    <Sts2App>$(HOME)/Library/Application Support/Steam/steamapps/common/Slay the Spire 2/SlayTheSpire2.app</Sts2App>
+    <Sts2DataDir>$(Sts2App)/Contents/Resources/data_sts2_macos_arm64</Sts2DataDir>
+    <Sts2ModsDir>$(Sts2App)/Contents/MacOS/mods</Sts2ModsDir>
+  </PropertyGroup>
+
+  <!-- Reference the game's own assemblies. Private=false keeps them out of our output. -->
+  <ItemGroup>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(Sts2DataDir)/GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Install into the game's local mods folder after every build. -->
+  <Target Name="InstallMod" AfterTargets="Build">
+    <MakeDir Directories="$(Sts2ModsDir)/CustomRunConfigs" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Sts2ModsDir)/CustomRunConfigs" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/CustomRunConfigs.json" DestinationFolder="$(Sts2ModsDir)/CustomRunConfigs" />
+    <Message Importance="high" Text="Installed to $(Sts2ModsDir)/CustomRunConfigs" />
+    <!-- Also stage into the Steam Workshop workspace for ModUploader -->
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)/workshop/content" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/CustomRunConfigs.json" DestinationFolder="$(MSBuildProjectDirectory)/workshop/content" />
+  </Target>
+
+</Project>

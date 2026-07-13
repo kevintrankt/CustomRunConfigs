@@ -1,0 +1,12 @@
+{
+  "id": "CustomRunConfigs",
+  "name": "Custom Run Configs",
+  "author": "kebin",
+  "description": "Save and load named custom run setups (character, ascension, seed, and modifiers) from the Custom Mode screen.",
+  "version": "0.1.1",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": false,
+  "min_game_version": "v0.107.1"
+}
